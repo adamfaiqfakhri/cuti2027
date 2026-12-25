@@ -2,7 +2,7 @@
 
 [![Cuti 2027 calendar with 5 leave days giving 21 days off](media/screenshot.jpg)](media/launch-video.mp4)
 
-[Watch the launch video](media/launch-video.mp4) (voice: elevenlabs.io)
+**[Open the live site](https://adamfaiqfakhri.github.io/cuti2027/)** · [Watch the launch video](media/launch-video.mp4) (voice: elevenlabs.io)
 
 Pick your state, set how many days of annual leave you can spend, and see which days to take for the longest breaks in 2027. Covers all 13 Malaysian states and 3 Federal Territories, and can plan for two states at once.
 
