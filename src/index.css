@@ -1,0 +1,129 @@
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-sans/latin-700.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --color-bg: #090b10;
+  --color-panel: #111622;
+  --color-raised: #222938;
+  --color-line: rgb(255 255 255 / 0.12);
+  --color-ink: #f6f7f9;
+  --color-mute: #c0c7d3;
+  --color-dim: #a0a9b8;
+  --color-warn: #f87171;
+  /* Colour is reserved for what a day means. */
+  --color-leave: #f59e0b;
+  --color-holiday: #10b981;
+  --color-overlap: #38bdf8;
+  --animate-land: land 320ms cubic-bezier(0.3, 0, 0.3, 1) backwards;
+  --animate-pop: pop 220ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  /* A leave tile drops into its gap, squashes on landing, then settles. */
+  @keyframes land {
+    0% { transform: translateY(-85%); }
+    55% { transform: translateY(0) scale(1.1, 0.86); }
+    80% { transform: scale(0.97, 1.04); }
+  }
+  @keyframes pop {
+    0% { transform: scale(0.94); }
+    60% { transform: scale(1.02); }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-base text-ink antialiased;
+  }
+  button,
+  select,
+  [type='checkbox'],
+  [type='range'] {
+    @apply cursor-pointer;
+  }
+  button:disabled {
+    @apply cursor-not-allowed opacity-45;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ink;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+@utility control {
+  @apply h-12 touch-manipulation rounded-md bg-raised px-4 font-medium text-ink transition-transform duration-100 enabled:hover:outline-2 enabled:hover:-outline-offset-2 enabled:hover:outline-ink enabled:active:scale-[0.97];
+}
+
+@utility select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background: var(--color-raised) no-repeat right 1rem center / 0.75rem
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='%23f6f7f9' stroke-width='1.5'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E");
+}
+
+@utility slider {
+  appearance: none;
+  height: 3rem;
+  background: linear-gradient(var(--color-leave) 0 0) no-repeat left center / var(--fill) 1rem,
+    linear-gradient(var(--color-raised) 0 0) no-repeat center / 100% 1rem;
+  &::-webkit-slider-runnable-track {
+    height: 3rem;
+    display: flex;
+    align-items: center;
+  }
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.75rem;
+    height: 2.5rem;
+    border-radius: 5px;
+    background: var(--color-ink);
+    transition: transform 120ms cubic-bezier(0.2, 0.9, 0.3, 1.6);
+  }
+  &:active::-webkit-slider-thumb {
+    transform: scale(1.14, 0.9);
+  }
+  &::-moz-range-thumb {
+    width: 1.75rem;
+    height: 2.5rem;
+    border: 0;
+    border-radius: 5px;
+    background: var(--color-ink);
+    transition: transform 120ms cubic-bezier(0.2, 0.9, 0.3, 1.6);
+  }
+  &:active::-moz-range-thumb {
+    transform: scale(1.14, 0.9);
+  }
+}
+
+/* Day marks: each state is readable without its colour. */
+@utility day {
+  @apply relative flex flex-col items-center justify-center rounded-[4px] pb-[5px] tabular-nums;
+}
+@utility mark-dot {
+  &::after {
+    content: '';
+    @apply absolute bottom-[3px] size-1 rounded-full bg-current;
+  }
+}
+@utility mark-hollow {
+  &::after {
+    content: '';
+    @apply absolute bottom-[3px] size-[5px] rounded-full border border-current;
+  }
+}
+@utility mark-bar {
+  &::after {
+    content: '';
+    @apply absolute bottom-[3px] h-0.5 w-3 bg-overlap;
+  }
+}
