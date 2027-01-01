@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, 
 import { Breaks } from './components/Breaks';
 import { Calendar } from './components/Calendar';
 import { dict } from './components/i18n';
+import { countUse } from './count';
 import notices from '../third-party-licences.txt?raw';
 import { buildIcs, buildWhatsApp, optimize, STATES, type DayStatus, type ISODate, type Lang, type StateCode } from './engine';
 
@@ -86,6 +87,7 @@ export default function App() {
   const hasLeave = summary.leaveUsed + summary.partnerLeaveUsed > 0;
 
   function choose(state: StateCode, other?: StateCode) {
+    countUse();
     setPrimary(state);
     setPartner(other === state ? undefined : other);
     setPicked(undefined);
@@ -94,6 +96,7 @@ export default function App() {
   /** A tap edits exactly one day: everything else in the plan is kept as it is. */
   const toggleDay = useCallback(
     ({ date }: DayStatus) => {
+      countUse();
       const current = plan.days.filter((d) => d.leave || d.partnerLeave).map((d) => d.date);
       const next = current.includes(date) ? current.filter((d) => d !== date) : [...current, date];
       setPicked(next);
@@ -104,6 +107,7 @@ export default function App() {
 
   /** More leave adds the best days on top of the picks; less than was picked starts a fresh plan. */
   function changeBudget(days: number) {
+    countUse();
     setBudget(days);
     if (picked && days < picked.length) setPicked(undefined);
   }
@@ -140,7 +144,7 @@ export default function App() {
 
   const share = (className: string) =>
     hasLeave && (
-      <div className={`flex gap-2 ${className}`}>
+      <div className={`flex gap-2 ${className}`} onClick={countUse}>
         <a
           href={`https://wa.me/?text=${encodeURIComponent(buildWhatsApp(plan, lang))}`}
           target="_blank"

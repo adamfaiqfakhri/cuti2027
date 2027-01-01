@@ -6,7 +6,7 @@
 
 Pick your state, set how many days of annual leave you can spend, and see which days to take for the longest breaks in 2027. Covers all 13 Malaysian states and 3 Federal Territories, and can plan for two states at once.
 
-No login, no tracking, no backend. Everything runs in your browser and nothing you enter leaves it unless you share it.
+No login, no cookies, no backend. Everything runs in your browser and nothing you enter leaves it unless you share it.
 
 In Selangor, 5 days of leave unlock 21 days off (4.2x):
 
@@ -73,7 +73,7 @@ Educational and planning tool. Religious and lunar dates remain subject to offic
 
 ## Privacy and terms
 
-The app collects no personal data, sets no cookies and stores nothing on the device, so it has no consent banner. The privacy notice and terms of use are at the bottom of the page, and their text is in `src/components/i18n.ts`. If you add analytics, accounts or any third-party script, update both first.
+The app has no accounts, sets no cookies and stores nothing on the device, so it has no consent banner. The live site counts visits and use with [GoatCounter](https://www.goatcounter.com/help/privacy), which keeps totals and no personal data. `src/count.ts` runs only on the live address, so your own copy sends nothing until you put in your own host and GoatCounter code. The privacy notice and terms of use are at the bottom of the page, and their text is in `src/components/i18n.ts`. If you add accounts or any other third-party script, update both first.
 
 ## Licence
 
