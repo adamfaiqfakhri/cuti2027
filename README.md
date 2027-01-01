@@ -45,6 +45,7 @@ This writes `out/cuti2027.mp4`. `--gl=swangle` needs no graphics card, but allow
 | `remotion/timings.json` | Every beat and caption, in seconds. Picture and music both follow it |
 | `remotion/music.py` | Writes `public/music.mp3`: the score and sound effects. Run it again if you change a beat |
 | `remotion/capture.mjs` | Takes the app screens in `public/app/`. Run it again if the app's look changes |
+| `remotion/qr.svg` | QR code on the end card. It opens the website with `?ref=qr`, so scans show separately in the visit counts. Make a new one if the address changes |
 | `public/voiceover.mp3` | Narration, 60 seconds, lined up with the captions. Without it the film renders with music only |
 | `remotion/voice.json` | When each word is said, so captions light up with the voice. Edit it if you record a new narration |
 

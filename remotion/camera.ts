@@ -35,8 +35,9 @@ const KEYS: Key[] = [
   [BEATS.flatten, CENTRE.x, 14.6, 0, 16, 5, 72],
   [BEATS.app - 0.1, 0, TILE.d / 2, 0, 0, 90, ABOVE],
   [BEATS.mark, 0, TILE.d / 2, 0, 0, 90, ABOVE],
-  [BEATS.lockup + 0.4, 0, 3.5, 0, -14, 6, 84],
-  [TIMINGS.durationInSeconds, 0, 3.7, 0, 10, 4, 74],
+  // Aimed right of the logo, which leaves room for the QR code.
+  [BEATS.lockup + 0.4, 16, 3.5, 0, -14, 6, 84],
+  [TIMINGS.durationInSeconds, 14.1, 3.7, 0, 10, 4, 74],
 ];
 KEYS.reduce((prev, [t]) => {
   if (t <= prev) throw new Error(`remotion/timings.json: beats around ${t.toFixed(1)}s are too close for the camera`);

@@ -7,6 +7,7 @@ import { BREAKS, MESSAGE, TOTALS, YEAR, fill } from './data';
 import { C, FONT } from './theme';
 import { BEATS, CAPTIONS, SPOKEN, DROPS, TIMINGS, mix, pop, ramp, smooth, track, useT } from './timing';
 import type { Caption } from './timing';
+import qr from './qr.svg';
 import { at } from './year';
 
 const tabular: CSSProperties = { fontVariantNumeric: 'tabular-nums' };
@@ -190,14 +191,17 @@ const App = () => {
 
 const Lockup = () => {
   const end = TIMINGS.durationInSeconds + 1;
-  const centre: CSSProperties = { left: 0, right: 0, textAlign: 'center', textShadow: shadow };
+  const centre: CSSProperties = { left: 0, width: 1152, textAlign: 'center', textShadow: shadow };
   return (
     <>
       <Reveal from={BEATS.lockup} to={end} style={{ ...centre, top: 610, fontSize: 132, fontWeight: 700, letterSpacing: '-0.025em', ...tabular }}>
         Cuti {YEAR}
       </Reveal>
       <Reveal from={BEATS.lockup + 0.6} to={end} style={{ ...centre, top: 776, fontSize: 42, fontWeight: 500, color: C.muted }}>
-        github.com/adamfaiqfakhri/cuti2027
+        adamfaiqfakhri.github.io/cuti2027
+      </Reveal>
+      <Reveal from={BEATS.lockup + 0.5} to={end} style={{ left: 1160, top: 236 }}>
+        <Img src={qr} style={{ display: 'block', width: 518, height: 518, borderRadius: 12 }} />
       </Reveal>
     </>
   );
